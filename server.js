@@ -11,6 +11,7 @@ import "./models/RuleRequirement.js";
 import "./models/associations.js";
 import "./models/User.js";
 import "./models/Review.js";
+import "./models/PropertyNearbyPlaces.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import propertRoutes from "./routes/propertyRoutes.js";

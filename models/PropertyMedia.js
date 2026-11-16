@@ -13,10 +13,16 @@ const PropertyMedia = sequelize.define("PropertyMedia", {
     allowNull: false,
   },
   mediaType: {
-    type: DataTypes.ENUM("picture", "video"),
+    type: DataTypes.ENUM("image", "video"),
     allowNull: false,
-    defaultValue: "picture",
+    defaultValue: "image",
   },
+  mediaPublicId: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true,
+  },
+
   displayOrder: {
     type: DataTypes.INTEGER,
     allowNull: false,

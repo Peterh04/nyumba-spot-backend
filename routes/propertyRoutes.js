@@ -25,6 +25,8 @@ import {
 } from "../controller/RequirementsRulesController.js";
 import { verifyToken } from "../middleware/authMiddleware.js";
 import verifyIsAdmin from "../middleware/adminMiddleware.js";
+import { addPropertyMedia } from "../controller/mediaController.js";
+import { checkSizeLimit, upload } from "../config/multer.js";
 
 const router = express.Router();
 
@@ -79,6 +81,24 @@ router.delete(
   verifyToken,
   verifyIsAdmin,
   removePropertyRequirementRules,
+);
+
+router.post(
+  "/:propertyId/media",
+  verifyToken,
+  verifyIsAdmin,
+  upload.fields([
+    {
+      name: "propertyImages",
+      maxCount: 5,
+    },
+    {
+      name: "propertyVideo",
+      maxCount: 1,
+    },
+  ]),
+  checkSizeLimit,
+  addPropertyMedia,
 );
 
 export default router;

@@ -6,6 +6,7 @@ import OtpRateLimit from "./OtpRateLimit.js";
 import Property from "./Property.js";
 import PropertyMedia from "./PropertyMedia.js";
 import PropertyMoveInCost from "./PropertyMoveInCost.js";
+import PropertyNearbyPlaces from "./PropertyNearbyPlaces.js";
 import Review from "./Review.js";
 import RuleRequirement from "./RuleRequirement.js";
 import User from "./User.js";
@@ -134,4 +135,22 @@ User.hasMany(ExternalIdentity, {
   foreignKey: {
     name: "userId",
   },
+});
+
+PropertyNearbyPlaces.belongsTo(Property, {
+  foreignKey: {
+    name: "property_id",
+    allowNull: false,
+  },
+  as: "Property",
+  onDelete: "CASCADE",
+});
+
+Property.hasMany(PropertyNearbyPlaces, {
+  foreignKey: {
+    name: "property_id",
+    allowNull: false,
+  },
+  as: "PropertyNearbyPlaces",
+  onDelete: "CASCADE",
 });
