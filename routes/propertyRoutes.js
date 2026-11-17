@@ -27,6 +27,7 @@ import { verifyToken } from "../middleware/authMiddleware.js";
 import verifyIsAdmin from "../middleware/adminMiddleware.js";
 import { addPropertyMedia } from "../controller/mediaController.js";
 import { checkSizeLimit, upload } from "../config/multer.js";
+import { getPropertyNearbyPlaces } from "../controller/propertyNearbyPlacesController.js";
 
 const router = express.Router();
 
@@ -101,4 +102,5 @@ router.post(
   addPropertyMedia,
 );
 
+router.get("/:propertyId/nearby-suggestions", getPropertyNearbyPlaces);
 export default router;

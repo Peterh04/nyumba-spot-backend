@@ -52,6 +52,14 @@ const PropertyNearbyPlaces = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    distance: {
+      type: DataTypes.INTEGER,
+      validate: {
+        min: 0,
+        max: 10000,
+      },
+      allowNull: false,
+    },
   },
   {
     indexes: [
