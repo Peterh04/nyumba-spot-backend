@@ -153,7 +153,7 @@ export const getAllAmenities = async (req, res) => {
       order: ["id"],
       where: {
         name: {
-          [Op.like]: `%${search}%`,
+          [Op.iLike]: `%${search}%`,
         },
       },
     });
