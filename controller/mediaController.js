@@ -91,11 +91,43 @@ export const addPropertyMedia = async (req, res) => {
     if (!property)
       return res.status(404).json({ message: "Property does not exist" });
 
+    // const uploadToCloudinary = (fileBuffer, options = {}) => {
+    //   return new Promise((resolve, reject) => {
+    //     const uploadStream = cloudinary.uploader.upload_stream(
+    //       options,
+    //       (error, result) => {
+    //         if (error) {
+    //           console.log(
+    //             "Error properties:",
+    //             Object.getOwnPropertyNames(error),
+    //           );
+    //           console.dir(error.response, { depth: 10 });
+    //           console.log("Response headers:", error.response?.headers);
+    //           console.log("Response body:", error.response?.body);
+
+    //           return reject(error);
+    //         }
+
+    //         resolve(result);
+    //       },
+    //     );
+    //     uploadStream.end(fileBuffer);
+    //   });
+    // };
+
     const uploadToCloudinary = (fileBuffer, options = {}) => {
       return new Promise((resolve, reject) => {
+        const start = Date.now();
+
         const uploadStream = cloudinary.uploader.upload_stream(
           options,
           (error, result) => {
+            console.log(
+              `Cloudinary ${options.resource_type} upload took: ${
+                Date.now() - start
+              }ms`,
+            );
+
             if (error) {
               console.log(
                 "Error properties:",
@@ -111,6 +143,7 @@ export const addPropertyMedia = async (req, res) => {
             resolve(result);
           },
         );
+
         uploadStream.end(fileBuffer);
       });
     };

@@ -1,3 +1,4 @@
+import { Op } from "sequelize";
 import Amenity from "../models/Amenity.js";
 import Property from "../models/Property.js";
 import checkIntegerFields from "../utils/validation/checkIntegerFields.js";
@@ -140,6 +141,7 @@ export const getAllAmenities = async (req, res) => {
     const limit = parseInt(req.query.limit, 10) || 10;
     const page = Number(req.query.page);
     const parsedPage = Number.isInteger(page) ? page : 1;
+    const search = req.query.search?.trim() || "";
 
     const safeLimit = Math.max(1, Math.min(limit, 20));
     const safePage = Math.max(1, parsedPage);
@@ -149,6 +151,11 @@ export const getAllAmenities = async (req, res) => {
       limit: safeLimit,
       offset: safeOffset,
       order: ["id"],
+      where: {
+        name: {
+          [Op.like]: `%${search}%`,
+        },
+      },
     });
 
     const totalPages = Math.ceil(results.count / safeLimit);
